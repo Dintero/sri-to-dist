@@ -57,7 +57,15 @@ npm login
 npm publish
 ```
 
-## Creating a new release
+## Release
 
-1. Enforce all commits to the master branch to be formatted according to the [Angular Commit Message Format](https://github.com/angular/angular/blob/master/CONTRIBUTING.md#-commit-message-format)
-2. When merged to master, it will automatically be released with [semantic-release](https://github.com/semantic-release/semantic-release)
+Releases are explicit: bump `version` in `package.json` on your branch
+(feature branch or a dedicated one) and include it in the PR:
+
+```sh
+make bump-version              # patch, or BUMP=minor / BUMP=major
+```
+
+When merged to master, the release workflow (`make release`) publishes the package to npm and
+creates the GitHub release/tag `v<version>` with generated release notes.
+If the tag already exists, nothing is released.

@@ -1,6 +1,6 @@
 DEPENDENCY_FILES := package.json pnpm-lock.yaml pnpm-workspace.yaml
 INSTALLED_MARKER := node_modules/.installed
-TARGETS := help dependencies lint test build watch clean publish release bump-version
+TARGETS := help dependencies lint test typecheck build watch clean publish release bump-version
 
 .PHONY: $(TARGETS)
 
@@ -14,7 +14,7 @@ $(INSTALLED_MARKER): $(DEPENDENCY_FILES)
 	pnpm install --frozen-lockfile
 	touch $@
 
-lint test build watch: dependencies
+lint test typecheck build watch: dependencies
 	pnpm run $@ $(ARGS)
 
 clean:

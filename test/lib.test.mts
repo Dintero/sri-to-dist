@@ -18,7 +18,7 @@ import {
     toHtmlWithSri,
     toSriImportMap,
     toSriScriptTag,
-} from "../src/lib";
+} from "../src/lib.ts";
 
 const stringToArrayBuffer = (str: string): ArrayBuffer => {
     const encoder = new TextEncoder();
